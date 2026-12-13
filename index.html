@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matematik åk 9 / Ma 1 – Räta linjens ekvation och funktioner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Utskriftsstil för snygg A4-inlämning (PDF) */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .task-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 14pt !important;
+        padding: 12pt !important;
+        background: #ffffff !important;
+      }
+
+      input, select, textarea {
+        border: 1px solid #94a3b8 !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+      }
+
+      .print-status-badge {
+        display: inline-block !important;
+        font-weight: 700;
+        padding: 2pt 6pt;
+        border-radius: 4pt;
+        font-size: 9pt;
+      }
+
+      .status-correct-print {
+        border: 1px solid #16a34a;
+        color: #15803d;
+        background-color: #f0fdf4;
+      }
+
+      .status-incomplete-print {
+        border: 1px solid #d97706;
+        color: #b45309;
+        background-color: #fffbeb;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+    }
+
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toppnavigation & Framstegsmätare (döljs vid utskrift) -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+            Matematik åk 9 / Ma 1
+          </span>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+            Räta linjens ekvation och funktioner
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="checkAllTasks()"
+            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            Rätta alla uppgifter
+          </button>
+          <button
+            type="button"
+            onclick="handlePrint()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            Skriv ut / Spara som PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Framstegsmätare -->
+      <div class="mt-3">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-1">
+          <span>Framsteg: <strong id="progress-count" class="text-slate-900">0 / 10</strong> uppgifter helt avklarade</span>
+          <span id="progress-percent">0 %</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
+          <div id="progress-bar" class="h-full bg-emerald-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Snabbhopp mellan uppgifter -->
+      <nav aria-label="Snabbhopp mellan uppgifter" class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <span class="text-xs font-medium text-slate-500 mr-1 shrink-0">Hoppa till:</span>
+        <div id="nav-pills" class="flex items-center gap-1.5"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Huvudinnehåll -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- Elevuppgifter för inlämning (syns både på skärm och i utskrift) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold text-slate-900">Elevuppgifter (för inlämning / PDF)</h2>
+        <span class="no-print text-xs text-slate-500">Fyll i innan du skriver ut</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="student-name" class="block text-xs font-semibold text-slate-600 mb-1">Elevens namn</label>
+          <input
+            type="text"
+            id="student-name"
+            placeholder="För- och efternamn"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+        <div>
+          <label for="student-class" class="block text-xs font-semibold text-slate-600 mb-1">Klass</label>
+          <input
+            type="text"
+            id="student-class"
+            placeholder="T.ex. 9A eller NA25"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+        <div>
+          <label for="student-date" class="block text-xs font-semibold text-slate-600 mb-1">Datum</label>
+          <input
+            type="date"
+            id="student-date"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+      </div>
+
+      <!-- Sammanfattningsrad som endast visas vid utskrift -->
+      <div class="print-only mt-4 pt-3 border-t border-slate-300 text-sm">
+        <strong>Sammanställning:</strong> <span id="print-summary-text">0 av 10 uppgifter helt godkända.</span>
+      </div>
+    </section>
+
+    <!-- Introduktionsruta (döljs vid utskrift) -->
+    <div class="no-print bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950 flex items-start gap-3">
+      <div class="p-2 bg-indigo-100 text-indigo-700 rounded-xl shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+      </div>
+      <div>
+        <p class="font-semibold">Så fungerar övningen:</p>
+        <p class="text-indigo-900/90 mt-0.5">
+          Skriv in dina svar i fälten och tryck på <strong>Rätta uppgift</strong>. Om något blir fel eller saknas får du en <strong>ledtråd</strong> som hjälper dig vidare utan att avslöja svaret. När du är färdig klickar du på <strong>Skriv ut / Spara som PDF</strong> högst upp.
+        </p>
+      </div>
+    </div>
+
+    <!-- Container där alla uppgifter renderas -->
+    <div id="tasks-container" class="space-y-6"></div>
+
+    <!-- Nedre åtgärdsfält (döljs vid utskrift) -->
+    <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h3 class="font-bold text-slate-900">Klar med övningen?</h3>
+        <p class="text-sm text-slate-600">Kontrollera alla uppgifter eller skapa en PDF för inlämning till din lärare.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="checkAllTasks()"
+          class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Rätta alla uppgifter
+        </button>
+        <button
+          type="button"
+          onclick="handlePrint()"
+          class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Skriv ut / Spara som PDF
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. INITIALISERING & DATASTRUKTUR FÖR UPPGIFTERNA
+    // =========================================================================
+
+    // Sätt dagens datum automatiskt i datumfältet
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('student-date');
+      if (dateInput && !dateInput.value) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+      renderAllTasks();
+      updateProgress();
+    });
+
+    // Global status per uppgift (true = helt godkänd, false = ej klar)
+    const taskCompletion = {
+      '1': false,
+      '3150': false,
+      '3151': false,
+      '3152': false,
+      '3154': false,
+      '3155': false,
+      '3156': false,
+      '3158': false,
+      '3161': false,
+      '3162': false
+    };
+
+    const taskOrder = ['1', '3150', '3151', '3152', '3154', '3155', '3156', '3158', '3161', '3162'];
+
+    // Lagrar valda punkter för interaktiva grafen i uppgift 3161
+    // Nyckelformat: "x,y", t.ex. "5,30"
+    let selectedPoints3161 = new Set();
+
+    // =========================================================================
+    // 2.HJÄLPFUNKTIONER FÖR TOLKNING AV MATEMATISKA SVAR
+    // =========================================================================
+
+    /**
+     * Tolkar ett tal (stöder komma, punkt, mellanslag, enheter som "kr", "cm", "h", "m", "timmar", "kr/kg", "kr/h", samt enkla bråk som "3/4").
+     */
+    function parseNumericValue(raw, allowedUnits = []) {
+      if (raw === null || raw === undefined) return NaN;
+      let str = String(raw).trim().toLowerCase();
+      if (!str) return NaN;
+
+      // Ta bort vanliga enheter i slutet
+      const defaultUnits = ['kr/kg', 'kr/h', 'kr', 'cm', 'timmar', 'timme', 'tim', 'meter', 'kg', 'h', 'm'];
+      const units = [...allowedUnits, ...defaultUnits].sort((a, b) => b.length - a.length);
+      for (const u of units) {
+        if (str.endsWith(u)) {
+          str = str.slice(0, -u.length).trim();
+          break;
+        }
+      }
+
+      // Ta bort tusentalsmellanslag (t.ex. "1 000" -> "1000") och ersätt komma med punkt
+      str = str.replace(/\s+/g, '').replace(/,/g, '.');
+
+      // Stöd för enkla bråk som "-3/4" eller "1/2"
+      if (/^[+-]?\d+(\.\d+)?\/[+-]?\d+(\.\d+)?$/.test(str)) {
+        const [num, den] = str.split('/').map(Number);
+        if (den === 0) return NaN;
+        return num / den;
+      }
+
+      if (!/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(str)) {
+        return NaN;
+      }
+      return parseFloat(str);
+    }
+
+    function nearlyEqual(a, b, tol = 1e-4) {
+      if (isNaN(a) || isNaN(b)) return false;
+      return Math.abs(a - b) <= tol;
+    }
+
+    /**
+     * Tolkar en rät linjes ekvation på formen y = kx + m (eller y = m + kx, eller enbart högerledet kx + m).
+     * Returnerar { k, m } eller null om uttrycket inte kan tolkas som en linjär funktion.
+     */
+    function parseLinearEquation(raw, requireYEquals = true) {
+      if (!raw) return null;
+      let str = String(raw).trim().toLowerCase();
+      if (!str) return null;
+
+      // Normalisera decimaltecken och ta bort mellanslag samt multiplikationstecken (*)
+      str = str.replace(/,/g, '.').replace(/\s+/g, '').replace(/\*/g, '');
+
+      let rhs = str;
+      if (str.includes('=')) {
+        const parts = str.split('=');
+        if (parts.length !== 2) return null;
+        if (parts[0] === 'y') {
+          rhs = parts[1];
+        } else if (parts[1] === 'y') {
+          rhs = parts[0];
+        } else {
+          return null;
+        }
+      } else if (requireYEquals) {
+        return null;
+      }
+
+      if (!rhs) return null;
+
+      // Hantera uttryck som "(3x+2)/4"
+      const parenDivMatch = rhs.match(/^\(([^()]+)\)\/([+-]?\d+(?:\.\d+)?)$/);
+      if (parenDivMatch) {
+        const inner = parseLinearEquation(parenDivMatch[1], false);
+        const div = parseFloat(parenDivMatch[2]);
+        if (!inner || isNaN(div) || div === 0) return null;
+        return { k: inner.k / div, m: inner.m / div };
+      }
+
+      // Dela upp högerledet i termer vid + och -
+      // Lägg till ett inledande + om det inte börjar med + eller -
+      const normalizedRhs = (rhs[0] === '+' || rhs[0] === '-') ? rhs : '+' + rhs;
+      const termRegex = /([+-][^+-]+)/g;
+      const terms = normalizedRhs.match(termRegex);
+      if (!terms || terms.join('') !== normalizedRhs) return null;
+
+      let k = 0;
+      let m = 0;
+
+      for (const term of terms) {
+        if (term.includes('x')) {
+          // Term med x, t.ex. "+3x", "-x", "+0.75x", "+3/4x", "+3x/4"
+          const xParts = term.split('x');
+          if (xParts.length !== 2) return null;
+          let coeffStr = xParts[0];
+          const suffix = xParts[1];
+
+          if (coeffStr === '+' || coeffStr === '') coeffStr = '1';
+          else if (coeffStr === '-') coeffStr = '-1';
+
+          let coeff = parseNumericValue(coeffStr);
+          if (isNaN(coeff)) return null;
+
+          // Stöd för t.ex. "+3x/4"
+          if (suffix) {
+            if (suffix.startsWith('/')) {
+              const denom = parseNumericValue(suffix.slice(1));
+              if (isNaN(denom) || denom === 0) return null;
+              coeff = coeff / denom;
+            } else {
+              return null;
+            }
+          }
+          k += coeff;
+        } else {
+          // Konstantterm
+          const val = parseNumericValue(term);
+          if (isNaN(val)) return null;
+          m += val;
+        }
+      }
+
+      return { k, m };
+    }
+
+    function checkEquationMatch(raw, expectedK, expectedM, requireY = true) {
+      const parsed = parseLinearEquation(raw, requireY);
+      if (!parsed) return false;
+      return nearlyEqual(parsed.k, expectedK) && nearlyEqual(parsed.m, expectedM);
+    }
+
+    // =========================================================================
+    // 3. SVG-GRAFER FÖR UPPGIFTERNA 3151, 3155, 3156, 3161 (INTERAKTIV), 3162
+    // =========================================================================
+
+    function buildGraph3151() {
+      // x: 0..4 (1 steg per ruta), y: 0..35 (5 steg per ruta)
+      // Linje: y = 11x + 5 -> (0,5), (1,16), (2,27), (2.727, 35)
+      const w = 310, h = 270;
+      const padL = 44, padR = 24, padT = 22, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const xMax = 4.2, yMax = 36;
+      const toX = x => padL + (x / xMax) * plotW;
+      const toY = y => padT + plotH - (y / yMax) * plotH;
+
+      let grid = '';
+      for (let x = 0; x <= 4; x += 1) {
+        const px = toX(x);
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${toY(0)}" stroke="#bae6fd" stroke-width="1" />`;
+        if (x > 0) {
+          grid += `<text x="${px}" y="${toY(0) + 16}" text-anchor="middle" font-size="11" fill="#334155">${x}</text>`;
+        }
+      }
+      for (let y = 0; y <= 35; y += 5) {
+        const py = toY(y);
+        grid += `<line x1="${padL}" y1="${py}" x2="${toX(4)}" y2="${py}" stroke="#bae6fd" stroke-width="1" />`;
+        if (y > 0) {
+          grid += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="11" fill="#334155">${y}</text>`;
+        }
+      }
+
+      const xEnd = (35 - 5) / 11;
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-[300px] h-auto bg-white rounded-xl border border-slate-200 p-1">
+          ${grid}
+          <!-- Axlar -->
+          <line x1="${padL}" y1="${toY(0)}" x2="${toX(4.15)}" y2="${toY(0)}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(4.15)},${toY(0)} ${toX(4.15)-6},${toY(0)-3.5} ${toX(4.15)-6},${toY(0)+3.5}" fill="#0f172a" />
+          <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(0)}" y2="${padT - 6}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(0)},${padT - 6} ${toX(0)-3.5},${padT} ${toX(0)+3.5},${padT}" fill="#0f172a" />
+
+          <!-- Etiketter -->
+          <text x="${padL - 10}" y="${padT - 4}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">kr</text>
+          <text x="${toX(0) + 8}" y="${padT + 4}" font-size="11" font-weight="600" fill="#0f172a">y</text>
+          <text x="${toX(4.05)}" y="${toY(0) - 7}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">x</text>
+          <text x="${toX(4.05)}" y="${toY(0) + 16}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">kg</text>
+
+          <!-- Graf -->
+          <line x1="${toX(0)}" y1="${toY(5)}" x2="${toX(xEnd)}" y2="${toY(35)}" stroke="#dc2626" stroke-width="2.5" />
+          <circle cx="${toX(0)}" cy="${toY(5)}" r="3.5" fill="#dc2626" />
+        </svg>
+      `;
+    }
+
+    function buildGraph3155() {
+      // x: 0..20 (rutsteg 2.5, etiketter vid 5, 10, 15)
+      // y: 0..1800 (rutsteg 200, etiketter vid 400, 800, 1200, 1600)
+      // Linje: y = 80x -> (0,0) till (22, 1760)
+      const w = 330, h = 270;
+      const padL = 50, padR = 22, padT = 22, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const xMax = 22.5, yMax = 1850;
+      const toX = x => padL + (x / xMax) * plotW;
+      const toY = y => padT + plotH - (y / yMax) * plotH;
+
+      let grid = '';
+      for (let x = 0; x <= 20; x += 2.5) {
+        const px = toX(x);
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${toY(0)}" stroke="#bae6fd" stroke-width="1" />`;
+        if (x === 5 || x === 10 || x === 15) {
+          grid += `<text x="${px}" y="${toY(0) + 16}" text-anchor="middle" font-size="11" fill="#334155">${x}</text>`;
+        }
+      }
+      for (let y = 0; y <= 1800; y += 200) {
+        const py = toY(y);
+        grid += `<line x1="${padL}" y1="${py}" x2="${toX(20)}" y2="${py}" stroke="#bae6fd" stroke-width="1" />`;
+        if (y === 400 || y === 800 || y === 1200 || y === 1600) {
+          const label = y >= 1000 ? `${Math.floor(y/1000)} ${String(y%1000).padStart(3,'0')}` : `${y}`;
+          grid += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="11" fill="#334155">${label}</text>`;
+        }
+      }
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-[320px] h-auto bg-white rounded-xl border border-slate-200 p-1">
+          ${grid}
+          <line x1="${padL}" y1="${toY(0)}" x2="${toX(21.5)}" y2="${toY(0)}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(21.5)},${toY(0)} ${toX(21.5)-6},${toY(0)-3.5} ${toX(21.5)-6},${toY(0)+3.5}" fill="#0f172a" />
+          <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(0)}" y2="${padT - 6}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(0)},${padT - 6} ${toX(0)-3.5},${padT} ${toX(0)+3.5},${padT}" fill="#0f172a" />
+
+          <text x="${padL - 10}" y="${padT - 4}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">kr</text>
+          <text x="${toX(0) + 8}" y="${padT + 4}" font-size="11" font-weight="600" fill="#0f172a">y</text>
+          <text x="${toX(20.5)}" y="${toY(0) - 7}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">x</text>
+          <text x="${toX(20.5)}" y="${toY(0) + 16}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">h</text>
+
+          <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(21.5)}" y2="${toY(1720)}" stroke="#16a34a" stroke-width="2.5" />
+        </svg>
+      `;
+    }
+
+    function buildGraph3156() {
+      // x: 0..4.5 (rutsteg 0.5, etiketter 1, 2, 3, 4)
+      // y: 0..7500 (rutsteg 500, etiketter 1000..7000)
+      // Yacht (röd): y = 2000x + 1000
+      // Boat (blå): y = 1000x + 3000
+      const w = 340, h = 290;
+      const padL = 54, padR = 22, padT = 22, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const xMax = 4.6, yMax = 7700;
+      const toX = x => padL + (x / xMax) * plotW;
+      const toY = y => padT + plotH - (y / yMax) * plotH;
+
+      let grid = '';
+      for (let x = 0; x <= 4.5; x += 0.5) {
+        const px = toX(x);
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${toY(0)}" stroke="#bae6fd" stroke-width="1" />`;
+        if (Number.isInteger(x) && x > 0) {
+          grid += `<text x="${px}" y="${toY(0) + 16}" text-anchor="middle" font-size="11" fill="#334155">${x}</text>`;
+        }
+      }
+      for (let y = 0; y <= 7500; y += 500) {
+        const py = toY(y);
+        grid += `<line x1="${padL}" y1="${py}" x2="${toX(4.5)}" y2="${py}" stroke="#bae6fd" stroke-width="1" />`;
+        if (y > 0 && y % 1000 === 0) {
+          const label = `${Math.floor(y/1000)} 000`;
+          grid += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="11" fill="#334155">${label}</text>`;
+        }
+      }
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-[330px] h-auto bg-white rounded-xl border border-slate-200 p-1">
+          ${grid}
+          <line x1="${padL}" y1="${toY(0)}" x2="${toX(4.55)}" y2="${toY(0)}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(4.55)},${toY(0)} ${toX(4.55)-6},${toY(0)-3.5} ${toX(4.55)-6},${toY(0)+3.5}" fill="#0f172a" />
+          <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(0)}" y2="${padT - 6}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(0)},${padT - 6} ${toX(0)-3.5},${padT} ${toX(0)+3.5},${padT}" fill="#0f172a" />
+
+          <text x="${padL - 10}" y="${padT - 4}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">kr</text>
+          <text x="${toX(0) + 8}" y="${padT + 4}" font-size="11" font-weight="600" fill="#0f172a">y</text>
+          <text x="${toX(4.4)}" y="${toY(0) - 7}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">x</text>
+          <text x="${toX(4.4)}" y="${toY(0) + 16}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">h</text>
+
+          <!-- Yacht (Röd): (0,1000) -> (3.25, 7500) -->
+          <line x1="${toX(0)}" y1="${toY(1000)}" x2="${toX(3.25)}" y2="${toY(7500)}" stroke="#dc2626" stroke-width="2.4" />
+          <text x="${toX(2.55)}" y="${toY(7100)}" font-size="11" font-weight="700" fill="#dc2626">Yacht</text>
+
+          <!-- Boat (Blå): (0,3000) -> (4.5, 7500) -->
+          <line x1="${toX(0)}" y1="${toY(3000)}" x2="${toX(4.5)}" y2="${toY(7500)}" stroke="#2563eb" stroke-width="2.4" />
+          <text x="${toX(3.55)}" y="${toY(6200)}" font-size="11" font-weight="700" fill="#2563eb">Boat</text>
+        </svg>
+      `;
+    }
+
+    function buildInteractiveGraph3161() {
+      // x: 0..40 (steg 5), y: 0..240 (steg 30)
+      const w = 400, h = 300;
+      const padL = 50, padR = 26, padT = 24, padB = 42;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const xMax = 42, yMax = 250;
+      const toX = x => padL + (x / xMax) * plotW;
+      const toY = y => padT + plotH - (y / yMax) * plotH;
+
+      let grid = '';
+      for (let x = 0; x <= 40; x += 5) {
+        const px = toX(x);
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${toY(0)}" stroke="#cbd5e1" stroke-width="1" />`;
+        if (x > 0) {
+          grid += `<text x="${px}" y="${toY(0) + 16}" text-anchor="middle" font-size="11" fill="#334155">${x}</text>`;
+        }
+      }
+      for (let y = 0; y <= 240; y += 30) {
+        const py = toY(y);
+        grid += `<line x1="${padL}" y1="${py}" x2="${toX(40)}" y2="${py}" stroke="#cbd5e1" stroke-width="1" />`;
+        if (y > 0) {
+          grid += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="11" fill="#334155">${y}</text>`;
+        }
+      }
+
+      // Om minst 2 punkter är valda och alla valda punkter ligger på linjen y = 6x (eller om minst 2 punkter valts, dra en linje genom dem)
+      let drawnLine = '';
+      if (selectedPoints3161.size >= 2) {
+        const pts = Array.from(selectedPoints3161).map(s => s.split(',').map(Number)).sort((a, b) => a[0] - b[0]);
+        const first = pts[0];
+        const last = pts[pts.length - 1];
+        drawnLine = `<line x1="${toX(first[0])}" y1="${toY(first[1])}" x2="${toX(last[0])}" y2="${toY(last[1])}" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="none" />`;
+      }
+
+      // Klickbara rutnätskorsningar (x = 0..40 steg 5, y = 0..240 steg 30)
+      let hotspots = '';
+      for (let x = 0; x <= 40; x += 5) {
+        for (let y = 0; y <= 240; y += 30) {
+          const key = `${x},${y}`;
+          const isSelected = selectedPoints3161.has(key);
+          const cx = toX(x);
+          const cy = toY(y);
+          hotspots += `
+            <g class="cursor-pointer group" onclick="togglePoint3161(${x}, ${y})">
+              <circle cx="${cx}" cy="${cy}" r="11" fill="transparent" />
+              <circle
+                cx="${cx}"
+                cy="${cy}"
+                r="${isSelected ? 5.5 : 3}"
+                fill="${isSelected ? '#4f46e5' : 'transparent'}"
+                stroke="${isSelected ? '#312e81' : 'transparent'}"
+                stroke-width="1.5"
+                class="group-hover:fill-indigo-300 transition"
+              />
+            </g>
+          `;
+        }
+      }
+
+      return `
+        <svg id="svg-3161" viewBox="0 0 ${w} ${h}" class="w-full max-w-[400px] h-auto bg-white rounded-xl border border-slate-300 p-1 select-none">
+          ${grid}
+          <!-- Axlar -->
+          <line x1="${padL}" y1="${toY(0)}" x2="${toX(41.5)}" y2="${toY(0)}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(41.5)},${toY(0)} ${toX(41.5)-6},${toY(0)-3.5} ${toX(41.5)-6},${toY(0)+3.5}" fill="#0f172a" />
+          <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(0)}" y2="${padT - 6}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(0)},${padT - 6} ${toX(0)-3.5},${padT} ${toX(0)+3.5},${padT}" fill="#0f172a" />
+
+          <text x="${padL - 10}" y="${padT - 4}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">kr</text>
+          <text x="${toX(0) + 8}" y="${padT + 4}" font-size="11" font-weight="600" fill="#0f172a">y</text>
+          <text x="${toX(40.5)}" y="${toY(0) - 7}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">x (m)</text>
+
+          ${drawnLine}
+          ${hotspots}
+        </svg>
+      `;
+    }
+
+    function togglePoint3161(x, y) {
+      const key = `${x},${y}`;
+      if (selectedPoints3161.has(key)) {
+        selectedPoints3161.delete(key);
+      } else {
+        selectedPoints3161.add(key);
+      }
+      const container = document.getElementById('graph-container-3161');
+      if (container) {
+        container.innerHTML = buildInteractiveGraph3161();
+      }
+      updateSelectedPointsLabel3161();
+    }
+
+    function clearPoints3161() {
+      selectedPoints3161.clear();
+      const container = document.getElementById('graph-container-3161');
+      if (container) {
+        container.innerHTML = buildInteractiveGraph3161();
+      }
+      updateSelectedPointsLabel3161();
+    }
+
+    function updateSelectedPointsLabel3161() {
+      const label = document.getElementById('selected-points-label-3161');
+      if (!label) return;
+      if (selectedPoints3161.size === 0) {
+        label.textContent = 'Inga punkter utplacerade ännu.';
+      } else {
+        const sorted = Array.from(selectedPoints3161)
+          .map(s => s.split(',').map(Number))
+          .sort((a, b) => a[0] - b[0])
+          .map(p => `(${p[0]}, ${p[1]})`);
+        label.textContent = `Utplacerade punkter: ${sorted.join(', ')}`;
+      }
+    }
+
+    function buildGraph3162() {
+      // x: 0..4.5 (rutsteg 0.5, etiketter 1, 2, 3, 4)
+      // y: 0..2200 (rutsteg 200, etiketter 1000, 2000)
+      // Micke (röd): y = 500x -> (0,0) till (4.4, 2200)
+      // Cecilia (blå): y = 300x + 400 -> (0,400) till (4.5, 1750)
+      const w = 340, h = 290;
+      const padL = 54, padR = 22, padT = 22, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const xMax = 4.6, yMax = 2300;
+      const toX = x => padL + (x / xMax) * plotW;
+      const toY = y => padT + plotH - (y / yMax) * plotH;
+
+      let grid = '';
+      for (let x = 0; x <= 4.5; x += 0.5) {
+        const px = toX(x);
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${toY(0)}" stroke="#bae6fd" stroke-width="1" />`;
+        if (Number.isInteger(x) && x > 0) {
+          grid += `<text x="${px}" y="${toY(0) + 16}" text-anchor="middle" font-size="11" fill="#334155">${x}</text>`;
+        }
+      }
+      for (let y = 0; y <= 2200; y += 200) {
+        const py = toY(y);
+        grid += `<line x1="${padL}" y1="${py}" x2="${toX(4.5)}" y2="${py}" stroke="#bae6fd" stroke-width="1" />`;
+        if (y === 1000 || y === 2000) {
+          grid += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="11" fill="#334155">${y}</text>`;
+        }
+      }
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-[330px] h-auto bg-white rounded-xl border border-slate-200 p-1">
+          ${grid}
+          <line x1="${padL}" y1="${toY(0)}" x2="${toX(4.55)}" y2="${toY(0)}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(4.55)},${toY(0)} ${toX(4.55)-6},${toY(0)-3.5} ${toX(4.55)-6},${toY(0)+3.5}" fill="#0f172a" />
+          <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(0)}" y2="${padT - 6}" stroke="#0f172a" stroke-width="1.8" />
+          <polygon points="${toX(0)},${padT - 6} ${toX(0)-3.5},${padT} ${toX(0)+3.5},${padT}" fill="#0f172a" />
+
+          <text x="${padL - 10}" y="${padT - 4}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">kr</text>
+          <text x="${toX(0) + 8}" y="${padT + 4}" font-size="11" font-weight="600" fill="#0f172a">y (kostnad)</text>
+          <text x="${toX(4.4)}" y="${toY(0) - 7}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">x (tid)</text>
+          <text x="${toX(4.4)}" y="${toY(0) + 16}" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">h</text>
+
+          <!-- Micke (Röd): (0,0) -> (4.4, 2200) -->
+          <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(4.4)}" y2="${toY(2200)}" stroke="#dc2626" stroke-width="2.4" />
+          <text x="${toX(2.9)}" y="${toY(1880)}" font-size="11" font-weight="700" fill="#dc2626">Micke</text>
+
+          <!-- Cecilia (Blå): (0,400) -> (4.5, 1750) -->
+          <line x1="${toX(0)}" y1="${toY(400)}" x2="${toX(4.5)}" y2="${toY(1750)}" stroke="#2563eb" stroke-width="2.4" />
+          <text x="${toX(3.25)}" y="${toY(1150)}" font-size="11" font-weight="700" fill="#2563eb">Cecilia</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. RENDERING AV ALLA UPPGIFTER
+    // =========================================================================
+
+    function renderTaskHeader(id, badgeText, titleText) {
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold tracking-wide">
+              ${badgeText}
+            </span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">${titleText}</h3>
+          </div>
+          <span id="print-badge-${id}" class="print-only print-status-badge status-incomplete-print">
+            Status: Ej klar
+          </span>
+        </div>
+      `;
+    }
+
+    function renderTaskFooter(id) {
+      return `
+        <div class="no-print mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="checkTask('${id}')"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            Rätta uppgift ${id === '1' ? '1' : id}
+          </button>
+          <span id="status-pill-${id}" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+            Ej rättad ännu
+          </span>
+        </div>
+        <div id="feedback-${id}" class="no-print mt-3 hidden rounded-xl p-3.5 text-sm"></div>
+      `;
+    }
+
+    function renderAllTasks() {
+      const container = document.getElementById('tasks-container');
+
+      container.innerHTML = `
+        <!-- ==================== UPPGIFT 1 ==================== -->
+        <article id="task-1" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('1', 'Uppgift 1', 'Bestäm räta linjens ekvation från två punkter')}
+          <p class="text-sm sm:text-base text-slate-700 mb-1">
+            Bestäm räta linjens ekvation på formen <span class="font-semibold">y = kx + m</span> för linjen som går genom de två givna punkterna.
+          </p>
+          <p class="text-xs text-slate-500 mb-4">
+            Tips: Riktningskoefficienten beräknas med formeln <em>k = (y₂ − y₁) / (x₂ − x₁)</em>.
+          </p>
+
+          <div class="space-y-4">
+            <!-- 1a -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2.5">a) Punkterna (1, 5) och (3, 11)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Lutning (k)</label>
+                  <input id="t1-a-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Skärning med y-axeln (m)</label>
+                  <input id="t1-a-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Ekvation (y = kx + m)</label>
+                  <input id="t1-a-eq" type="text" placeholder="t.ex. y = 2x + 1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 1b -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2.5">b) Punkterna (0, −2) och (4, 6)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Lutning (k)</label>
+                  <input id="t1-b-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Skärning med y-axeln (m)</label>
+                  <input id="t1-b-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Ekvation (y = kx + m)</label>
+                  <input id="t1-b-eq" type="text" placeholder="t.ex. y = 2x - 1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 1c -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2.5">c) Punkterna (2, 7) och (5, 1)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Lutning (k)</label>
+                  <input id="t1-c-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Skärning med y-axeln (m)</label>
+                  <input id="t1-c-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Ekvation (y = kx + m)</label>
+                  <input id="t1-c-eq" type="text" placeholder="t.ex. y = -x + 5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+              </div>
+            </div>
+          </div>
+          ${renderTaskFooter('1')}
+        </article>
+
+        <!-- ==================== UPPGIFT 3150 ==================== -->
+        <article id="task-3150" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('3150', 'Uppgift 3150', 'Ange konstanterna k och m')}
+          <p class="text-sm sm:text-base text-slate-700 mb-4">
+            Räta linjens ekvation kan skrivas <span class="font-semibold">y = kx + m</span>. Ange konstanterna <em>k</em> och <em>m</em> om:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2">a) y = 7x + 5</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="t3150-a-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="t3150-a-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2">b) y = 8x − 6</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="t3150-b-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="t3150-b-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2">c) y = −6x + 1</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="t3150-c-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="t3150-c-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2">d) y = 5 − 9x</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="t3150-d-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="t3150-d-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+          </div>
+          ${renderTaskFooter('3150')}
+        </article>
+
+        <!-- ==================== UPPGIFT 3151 ==================== -->
+        <article id="task-3151" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('3151', 'Uppgift 3151', 'Morötter i lösvikt och påse')}
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5 flex justify-center">
+              ${buildGraph3151()}
+            </div>
+            <div class="md:col-span-7 space-y-4">
+              <p class="text-sm sm:text-base text-slate-700">
+                Grafen visar vad det kostar att köpa morötter i lösvikt tillsammans med en påse.
+              </p>
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">a) Hur mycket kostar en påse?</label>
+                <input id="t3151-a" type="text" placeholder="Svar i kr" class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">b) Vad kostar morötterna per kg?</label>
+                <input id="t3151-b" type="text" placeholder="Svar i kr/kg" class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">c) Skriv en formel för kostnaden <em>y</em> kr om man köper <em>x</em> kg morötter och en påse.</label>
+                <input id="t3151-c" type="text" placeholder="t.ex. y = kx + m" class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+            </div>
+          </div>
+          ${renderTaskFooter('3151')}
+        </article>
+
+        <!-- ==================== UPPGIFT 3152 ==================== -->
+        <article id="task-3152" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('3152', 'Uppgift 3152', 'Specialfall av räta linjens ekvation')}
+          <p class="text-sm sm:text-base text-slate-700 mb-4">
+            Räta linjens ekvation kan skrivas <span class="font-semibold">y = kx + m</span>. Ange konstanterna <em>k</em> och <em>m</em> för följande räta linjer.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2">a) y = 4x</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="t3152-a-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="t3152-a-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2">b) y = 10</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="t3152-b-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="t3152-b-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2">c) y = x − 1</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="t3152-c-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="t3152-c-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-semibold text-sm text-slate-900 mb-2">d) y = −2x</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="t3152-d-k" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="t3152-d-m" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+          </div>
+          ${renderTaskFooter('3152')}
+        </article>
+
+        <!-- ==================== UPPGIFT 3154 ==================== -->
+        <article id="task-3154" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('3154', 'Uppgift 3154', 'Plantans tillväxt')}
+          <p class="text-sm sm:text-base text-slate-700 mb-4">
+            Höjden, <em>y</em> cm, av en planta kan under en växtperiod beskrivas med formeln <span class="font-semibold">y = 4,5 + 0,5x</span>, där <em>x</em> är tiden i dygn efter plantering.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">a) Hur hög var plantan när den planterades, vid tiden <em>x = 0</em>?</label>
+              <input id="t3154-a" type="text" placeholder="Svar i cm" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">b) Bestäm <em>m</em>-värdet.</label>
+              <input id="t3154-b" type="text" placeholder="m =" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">c) Hur mycket växte plantan första dygnet?</label>
+              <input id="t3154-c" type="text" placeholder="Svar i cm" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">d) Bestäm <em>k</em>-värdet.</label>
+              <input id="t3154-d" type="text" placeholder="k =" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+          ${renderTaskFooter('3154')}
+        </article>
+
+        <!-- ==================== UPPGIFT 3155 ==================== -->
+        <article id="task-3155" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('3155', 'Uppgift 3155', 'Emelies timlön')}
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5 flex justify-center">
+              ${buildGraph3155()}
+            </div>
+            <div class="md:col-span-7 space-y-3.5">
+              <p class="text-sm sm:text-base text-slate-700">
+                Grafen visar hur Emelies lön, <em>y</em> kr, ökar när hon arbetar <em>x</em> timmar.
+              </p>
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">a) Hur många timmar ska Emelie arbeta för att få 1 000 kr?</label>
+                <input id="t3155-a" type="text" placeholder="Svar i timmar (h)" class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">b) Hur mycket får hon för 10 h arbete?</label>
+                <input id="t3155-b" type="text" placeholder="Svar i kr" class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">c) Hur mycket tjänar hon per timme?</label>
+                <input id="t3155-c" type="text" placeholder="Svar i kr/h" class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">d) Skriv en formel till sambandet.</label>
+                <input id="t3155-d" type="text" placeholder="t.ex. y = kx" class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">e) Hur många timmar måste Emelie arbeta för att få 20 000 kr?</label>
+                <input id="t3155-e" type="text" placeholder="Svar i timmar (h)" class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+            </div>
+          </div>
+          ${renderTaskFooter('3155')}
+        </article>
+
+        <!-- ==================== UPPGIFT 3156 ==================== -->
+        <article id="task-3156" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('3156', 'Uppgift 3156', 'Hyra båt – Yacht och Boat')}
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5 flex justify-center">
+              ${buildGraph3156()}
+            </div>
+            <div class="md:col-span-7 space-y-4">
+              <p class="text-sm sm:text-base text-slate-700">
+                Diagrammet visar kostnaden <em>y</em> kr för att hyra en stor båt tiden <em>x</em> timmar hos två olika företag.
+              </p>
+
+              <!-- 3156a -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                <div class="text-sm font-semibold text-slate-900">
+                  a) Beskriv hur de två företagen tar betalt. Ange fast avgift och kostnad per timme:
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-red-700 mb-1">Yacht – fast avgift (kr)</label>
+                    <input id="t3156-a-yacht-fixed" type="text" placeholder="kr" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-red-700 mb-1">Yacht – kostnad per timme (kr/h)</label>
+                    <input id="t3156-a-yacht-rate" type="text" placeholder="kr/h" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-blue-700 mb-1">Boat – fast avgift (kr)</label>
+                    <input id="t3156-a-boat-fixed" type="text" placeholder="kr" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-blue-700 mb-1">Boat – kostnad per timme (kr/h)</label>
+                    <input id="t3156-a-boat-rate" type="text" placeholder="kr/h" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3156b -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                <div class="text-sm font-semibold text-slate-900">b) Vilka funktioner beskriver graferna?</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-red-700 mb-1">Funktion för Yacht</label>
+                    <input id="t3156-b-yacht" type="text" placeholder="y = kx + m" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-blue-700 mb-1">Funktion för Boat</label>
+                    <input id="t3156-b-boat" type="text" placeholder="y = kx + m" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3156c -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <label class="block text-sm font-semibold text-slate-900 mb-2">
+                  c) Hur lång tid ska man hyra för att Boat ska vara billigare?
+                </label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <select id="t3156-c-comp" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                    <option value="">Välj...</option>
+                    <option value="more">Mer än</option>
+                    <option value="less">Mindre än</option>
+                    <option value="exact">Exakt</option>
+                  </select>
+                  <input id="t3156-c-hours" type="text" placeholder="antal" class="w-24 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  <span class="text-sm text-slate-700 font-medium">timmar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          ${renderTaskFooter('3156')}
+        </article>
+
+        <!-- ==================== UPPGIFT 3158 ==================== -->
+        <article id="task-3158" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('3158', 'Uppgift 3158', 'Jontes påstående om två räta linjer')}
+          <p class="text-sm sm:text-base text-slate-700 mb-4">
+            Jonte påstår att de två räta linjerna
+            <span class="font-semibold whitespace-nowrap">y = 0,75x + 0,5</span> och
+            <span class="font-semibold whitespace-nowrap">y =</span>
+            <span class="inline-flex flex-col items-center align-middle mx-1 font-semibold text-sm leading-tight">
+              <span class="border-b border-slate-800 px-1">3x + 2</span>
+              <span>4</span>
+            </span>
+            (dvs. <span class="font-semibold">y = (3x + 2) / 4</span>) har samma <em>k</em>- och <em>m</em>-värden. Har han rätt? Förklara.
+          </p>
+
+          <div class="space-y-4">
+            <div>
+              <span class="block text-sm font-semibold text-slate-800 mb-2">a) Har Jonte rätt?</span>
+              <div class="flex items-center gap-4">
+                <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer hover:bg-slate-100">
+                  <input type="radio" name="t3158-choice" value="ja" class="w-4 h-4 text-indigo-600" />
+                  <span class="text-sm font-medium text-slate-800">Ja</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer hover:bg-slate-100">
+                  <input type="radio" name="t3158-choice" value="nej" class="w-4 h-4 text-indigo-600" />
+                  <span class="text-sm font-medium text-slate-800">Nej</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="t3158-exp" class="block text-sm font-semibold text-slate-800 mb-1">
+                b) Förklara ditt svar (visa hur bråket kan skrivas om till formen <em>y = kx + m</em>):
+              </label>
+              <textarea
+                id="t3158-exp"
+                rows="3"
+                placeholder="Skriv din förklaring här..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              ></textarea>
+            </div>
+          </div>
+          ${renderTaskFooter('3158')}
+        </article>
+
+        <!-- ==================== UPPGIFT 3161 ==================== -->
+        <article id="task-3161" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('3161', 'Uppgift 3161', 'Rep som metervara')}
+          <p class="text-sm sm:text-base text-slate-700 mb-3">
+            I en båtaffär säljs rep som metervara. <em>x</em> m rep av en sort kostar <em>y</em> kr.
+          </p>
+
+          <!-- Värdetabell -->
+          <div class="overflow-x-auto mb-5">
+            <table class="border-collapse border border-slate-300 text-sm text-center rounded-xl overflow-hidden">
+              <tbody>
+                <tr class="bg-sky-50">
+                  <th class="border border-slate-300 px-4 py-2 font-bold text-slate-800">x (m)</th>
+                  <td class="border border-slate-300 px-4 py-2 font-medium">5</td>
+                  <td class="border border-slate-300 px-4 py-2 font-medium">15</td>
+                  <td class="border border-slate-300 px-4 py-2 font-medium">25</td>
+                  <td class="border border-slate-300 px-4 py-2 font-medium">35</td>
+                </tr>
+                <tr class="bg-white">
+                  <th class="border border-slate-300 px-4 py-2 font-bold text-slate-800">y (kr)</th>
+                  <td class="border border-slate-300 px-4 py-2 font-medium">30</td>
+                  <td class="border border-slate-300 px-4 py-2 font-medium">90</td>
+                  <td class="border border-slate-300 px-4 py-2 font-medium">150</td>
+                  <td class="border border-slate-300 px-4 py-2 font-medium">210</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <!-- 3161a Interaktiv graf -->
+            <div class="md:col-span-6 space-y-2">
+              <div class="text-sm font-semibold text-slate-800">
+                a) Rita en graf som visar hur <em>y</em> beror på <em>x</em>.
+              </div>
+              <p class="no-print text-xs text-slate-600">
+                Klicka i rutnätskorsningarna för att pricka in punkterna från tabellen. Klicka igen på en punkt för att ta bort den.
+              </p>
+              <div id="graph-container-3161">
+                ${buildInteractiveGraph3161()}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span id="selected-points-label-3161" class="text-xs text-slate-600">Inga punkter utplacerade ännu.</span>
+                <button
+                  type="button"
+                  onclick="clearPoints3161()"
+                  class="no-print text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 transition cursor-pointer"
+                >
+                  Rensa punkter
+                </button>
+              </div>
+            </div>
+
+            <!-- 3161 b-e -->
+            <div class="md:col-span-6 space-y-4">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                <span class="block text-sm font-semibold text-slate-800">b) Är priset proportionellt mot längden? Motivera kort.</span>
+                <div class="flex items-center gap-4">
+                  <label class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white cursor-pointer">
+                    <input type="radio" name="t3161-b-choice" value="ja" class="w-4 h-4 text-indigo-600" />
+                    <span class="text-sm font-medium">Ja</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white cursor-pointer">
+                    <input type="radio" name="t3161-b-choice" value="nej" class="w-4 h-4 text-indigo-600" />
+                    <span class="text-sm font-medium">Nej</span>
+                  </label>
+                </div>
+                <input
+                  id="t3161-b-reason"
+                  type="text"
+                  placeholder="Skriv din motivering här..."
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">c) Skriv en formel som beskriver sambandet.</label>
+                <input id="t3161-c" type="text" placeholder="t.ex. y = kx" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">d) Hur mycket kostar 10 m rep?</label>
+                <input id="t3161-d" type="text" placeholder="Svar i kr" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-1">e) Hur långt rep får man för 120 kr?</label>
+                <input id="t3161-e" type="text" placeholder="Svar i m" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+            </div>
+          </div>
+          ${renderTaskFooter('3161')}
+        </article>
+
+        <!-- ==================== UPPGIFT 3162 ==================== -->
+        <article id="task-3162" class="task-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          ${renderTaskHeader('3162', 'Uppgift 3162', 'Hantverkarna Micke och Cecilia')}
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5 flex justify-center">
+              ${buildGraph3162()}
+            </div>
+            <div class="md:col-span-7 space-y-4">
+              <p class="text-sm sm:text-base text-slate-700">
+                Diagrammet visar kostnaden att anlita två hantverkare, Micke och Cecilia.
+              </p>
+
+              <!-- 3162a -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                <div class="text-sm font-semibold text-slate-900">a) Vilka funktioner beskriver graferna?</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-red-700 mb-1">Funktion för Micke</label>
+                    <input id="t3162-a-micke" type="text" placeholder="y = kx" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-blue-700 mb-1">Funktion för Cecilia</label>
+                    <input id="t3162-a-cecilia" type="text" placeholder="y = kx + m" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3162b -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <label class="block text-sm font-semibold text-slate-900 mb-2">
+                  b) När lönar det sig att anlita Micke?
+                </label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <select id="t3162-b-comp" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                    <option value="">Välj...</option>
+                    <option value="less">Mindre än</option>
+                    <option value="more">Mer än</option>
+                    <option value="exact">Exakt</option>
+                  </select>
+                  <input id="t3162-b-hours" type="text" placeholder="antal" class="w-24 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  <span class="text-sm text-slate-700 font-medium">timmar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          ${renderTaskFooter('3162')}
+        </article>
+      `;
+
+      renderNavPills();
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & FRAMSTEGSMÄTARE
+    // =========================================================================
+
+    function renderNavPills() {
+      const nav = document.getElementById('nav-pills');
+      if (!nav) return;
+
+      nav.innerHTML = taskOrder.map(id => {
+        const done = taskCompletion[id];
+        const label = id === '1' ? 'Uppg 1' : id;
+        const classes = done
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200'
+          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        return `
+          <a
+            href="#task-${id}"
+            class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition shrink-0 ${classes}"
+          >
+            ${done ? '✓ ' : ''}${label}
+          </a>
+        `;
+      }).join('');
+    }
+
+    function updateProgress() {
+      const total = taskOrder.length;
+      const completed = Object.values(taskCompletion).filter(Boolean).length;
+      const pct = Math.round((completed / total) * 100);
+
+      const countEl = document.getElementById('progress-count');
+      const pctEl = document.getElementById('progress-percent');
+      const barEl = document.getElementById('progress-bar');
+      const printSummary = document.getElementById('print-summary-text');
+
+      if (countEl) countEl.textContent = `${completed} / ${total}`;
+      if (pctEl) pctEl.textContent = `${pct} %`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (printSummary) {
+        printSummary.textContent = `${completed} av ${total} uppgifter helt godkända (${pct} %).`;
+      }
+
+      renderNavPills();
+    }
+
+    // =========================================================================
+    // 6. RÄTTNINGSLOGIK MED PEDAGOGISKA LEDTRÅDAR (UTAN ATT AVSLÖJA SVAR!)
+    // =========================================================================
+
+    function markInputState(el, isCorrect) {
+      if (!el) return;
+      el.classList.remove('border-slate-300', 'border-emerald-500', 'bg-emerald-50/40', 'border-amber-500', 'bg-amber-50/40');
+      if (isCorrect) {
+        el.classList.add('border-emerald-500', 'bg-emerald-50/40');
+      } else {
+        el.classList.add('border-amber-500', 'bg-amber-50/40');
+      }
+    }
+
+    function setTaskFeedback(id, allCorrect, hints) {
+      taskCompletion[id] = allCorrect;
+
+      const pill = document.getElementById(`status-pill-${id}`);
+      const fb = document.getElementById(`feedback-${id}`);
+      const printBadge = document.getElementById(`print-badge-${id}`);
+
+      if (allCorrect) {
+        if (pill) {
+          pill.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+          pill.textContent = '✓ Helt rätt!';
+        }
+        if (fb) {
+          fb.className = 'no-print mt-3 rounded-xl p-3.5 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+          fb.innerHTML = `<strong>Rätt! Bra jobbat.</strong> Alla deluppgifter i uppgift ${id} är korrekt besvarade.`;
+        }
+        if (printBadge) {
+          printBadge.className = 'print-only print-status-badge status-correct-print';
+          printBadge.textContent = 'Status: Rätt';
+        }
+      } else {
+        if (pill) {
+          pill.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+          pill.textContent = 'Behöver ses över';
+        }
+        if (fb) {
+          fb.className = 'no-print mt-3 rounded-xl p-3.5 text-sm bg-amber-50 border border-amber-300 text-amber-950';
+          const listItems = hints.map(h => `<li class="ml-4 list-disc">${h}</li>`).join('');
+          fb.innerHTML = `
+            <div class="font-semibold mb-1">Inte riktigt klart ännu – här är ledtrådar för det som saknas eller är fel:</div>
+            <ul class="space-y-1 text-amber-900">${listItems}</ul>
+          `;
+        }
+        if (printBadge) {
+          printBadge.className = 'print-only print-status-badge status-incomplete-print';
+          printBadge.textContent = 'Status: Ej klar';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function checkTask(id) {
+      const hints = [];
+
+      // -------------------- UPPGIFT 1 --------------------
+      if (id === '1') {
+        // 1a: (1, 5) och (3, 11) -> k=3, m=2, y=3x+2
+        const aK = nearlyEqual(parseNumericValue(document.getElementById('t1-a-k').value), 3);
+        const aM = nearlyEqual(parseNumericValue(document.getElementById('t1-a-m').value), 2);
+        const aEq = checkEquationMatch(document.getElementById('t1-a-eq').value, 3, 2, true);
+        markInputState(document.getElementById('t1-a-k'), aK);
+        markInputState(document.getElementById('t1-a-m'), aM);
+        markInputState(document.getElementById('t1-a-eq'), aEq);
+        if (!aK || !aM || !aEq) {
+          if (aK && !aM) {
+            hints.push('<strong>1a:</strong> Ditt <em>k</em>-värde stämmer! Sätt nu in <em>k</em> och punkten (1, 5) i <em>y = kx + m</em> för att räkna ut <em>m</em>, och skriv hela ekvationen <em>y = kx + m</em>.');
+          } else {
+            hints.push('<strong>1a:</strong> Beräkna först riktningskoefficienten <em>k = (11 − 5) / (3 − 1)</em>. Sätt sedan in <em>k</em> och en av punkterna i <em>y = kx + m</em> för att lösa ut <em>m</em>.');
+          }
+        }
+
+        // 1b: (0, -2) och (4, 6) -> k=2, m=-2, y=2x-2
+        const bK = nearlyEqual(parseNumericValue(document.getElementById('t1-b-k').value), 2);
+        const bM = nearlyEqual(parseNumericValue(document.getElementById('t1-b-m').value), -2);
+        const bEq = checkEquationMatch(document.getElementById('t1-b-eq').value, 2, -2, true);
+        markInputState(document.getElementById('t1-b-k'), bK);
+        markInputState(document.getElementById('t1-b-m'), bM);
+        markInputState(document.getElementById('t1-b-eq'), bEq);
+        if (!bK || !bM || !bEq) {
+          hints.push('<strong>1b:</strong> Den första punkten (0, −2) ligger direkt på y-axeln, vilket ger dig <em>m</em>-värdet direkt! Beräkna sedan lutningen <em>k = (6 − (−2)) / (4 − 0)</em> och skriv ekvationen på formen <em>y = kx + m</em>.');
+        }
+
+        // 1c: (2, 7) och (5, 1) -> k=-2, m=11, y=-2x+11
+        const cK = nearlyEqual(parseNumericValue(document.getElementById('t1-c-k').value), -2);
+        const cM = nearlyEqual(parseNumericValue(document.getElementById('t1-c-m').value), 11);
+        const cEq = checkEquationMatch(document.getElementById('t1-c-eq').value, -2, 11, true);
+        markInputState(document.getElementById('t1-c-k'), cK);
+        markInputState(document.getElementById('t1-c-m'), cM);
+        markInputState(document.getElementById('t1-c-eq'), cEq);
+        if (!cK || !cM || !cEq) {
+          if (cK && !cM) {
+            hints.push('<strong>1c:</strong> Lutningen <em>k</em> är rätt! Använd nu <em>k</em> och punkten (2, 7) i <em>y = kx + m</em> för att bestämma <em>m</em>.');
+          } else {
+            hints.push('<strong>1c:</strong> Eftersom y-värdet minskar när x ökar blir lutningen <em>k</em> negativ. Räkna ut <em>k = (1 − 7) / (5 − 2)</em> och bestäm sedan <em>m</em>.');
+          }
+        }
+
+        setTaskFeedback('1', hints.length === 0, hints);
+      }
+
+      // -------------------- UPPGIFT 3150 --------------------
+      else if (id === '3150') {
+        const checks = [
+          { sub: 'a', k: 7, m: 5, hint: '<strong>3150a:</strong> <em>k</em> är talet framför <em>x</em> och <em>m</em> är konstanttermen.' },
+          { sub: 'b', k: 8, m: -6, hint: '<strong>3150b:</strong> Tänk på minustecknet framför 6:an – det hör ihop med <em>m</em>-värdet.' },
+          { sub: 'c', k: -6, m: 1, hint: '<strong>3150c:</strong> Talet framför <em>x</em> är negativt här. Vad står framför <em>x</em> och vilket tal står ensamt?' },
+          { sub: 'd', k: -9, m: 5, hint: '<strong>3150d:</strong> Se upp med ordningen! <em>k</em> är alltid koefficienten framför <em>x</em> (inklusive tecken), och <em>m</em> är talet utan <em>x</em>.' }
+        ];
+
+        for (const item of checks) {
+          const elK = document.getElementById(`t3150-${item.sub}-k`);
+          const elM = document.getElementById(`t3150-${item.sub}-m`);
+          const okK = nearlyEqual(parseNumericValue(elK.value), item.k);
+          const okM = nearlyEqual(parseNumericValue(elM.value), item.m);
+          markInputState(elK, okK);
+          markInputState(elM, okM);
+          if (!okK || !okM) hints.push(item.hint);
+        }
+
+        setTaskFeedback('3150', hints.length === 0, hints);
+      }
+
+      // -------------------- UPPGIFT 3151 --------------------
+      else if (id === '3151') {
+        const elA = document.getElementById('t3151-a');
+        const elB = document.getElementById('t3151-b');
+        const elC = document.getElementById('t3151-c');
+
+        const okA = nearlyEqual(parseNumericValue(elA.value), 5);
+        const okB = nearlyEqual(parseNumericValue(elB.value), 11);
+        const okC = checkEquationMatch(elC.value, 11, 5, true);
+
+        markInputState(elA, okA);
+        markInputState(elB, okB);
+        markInputState(elC, okC);
+
+        if (!okA) hints.push('<strong>3151a:</strong> Läs av var linjen skär y-axeln (där vikten <em>x = 0</em> kg).');
+        if (!okB) hints.push('<strong>3151b:</strong> Se hur mycket kostnaden ökar på y-axeln när du går 1 steg åt höger (1 kg) på x-axeln, från 0 kg till 1 kg.');
+        if (!okC) hints.push('<strong>3151c:</strong> Använd <em>y = kx + m</em> där <em>k</em> är kilopriset och <em>m</em> är priset för påsen.');
+
+        setTaskFeedback('3151', hints.length === 0, hints);
+      }
+
+      // -------------------- UPPGIFT 3152 --------------------
+      else if (id === '3152') {
+        const checks = [
+          { sub: 'a', k: 4, m: 0, hint: '<strong>3152a:</strong> När ingen konstantterm syns betyder det att <em>+ 0</em> har utelämnats.' },
+          { sub: 'b', k: 0, m: 10, hint: '<strong>3152b:</strong> Det finns ingen <em>x</em>-term här, vilket betyder att <em>0 · x</em> är med. Linjen är helt vågrät.' },
+          { sub: 'c', k: 1, m: -1, hint: '<strong>3152c:</strong> När det bara står <em>x</em> betyder det egentligen <em>1x</em>. Glöm inte minustecknet på <em>m</em>.' },
+          { sub: 'd', k: -2, m: 0, hint: '<strong>3152d:</strong> Talet framför <em>x</em> ger <em>k</em>-värdet, och eftersom linjen går genom origo är <em>m = 0</em>.' }
+        ];
+
+        for (const item of checks) {
+          const elK = document.getElementById(`t3152-${item.sub}-k`);
+          const elM = document.getElementById(`t3152-${item.sub}-m`);
+          const okK = nearlyEqual(parseNumericValue(elK.value), item.k);
+          const okM = nearlyEqual(parseNumericValue(elM.value), item.m);
+          markInputState(elK, okK);
+          markInputState(elM, okM);
+          if (!okK || !okM) hints.push(item.hint);
+        }
+
+        setTaskFeedback('3152', hints.length === 0, hints);
+      }
+
+      // -------------------- UPPGIFT 3154 --------------------
+      else if (id === '3154') {
+        const elA = document.getElementById('t3154-a');
+        const elB = document.getElementById('t3154-b');
+        const elC = document.getElementById('t3154-c');
+        const elD = document.getElementById('t3154-d');
+
+        const okA = nearlyEqual(parseNumericValue(elA.value), 4.5);
+        const okB = nearlyEqual(parseNumericValue(elB.value), 4.5);
+        const okC = nearlyEqual(parseNumericValue(elC.value), 0.5);
+        const okD = nearlyEqual(parseNumericValue(elD.value), 0.5);
+
+        markInputState(elA, okA);
+        markInputState(elB, okB);
+        markInputState(elC, okC);
+        markInputState(elD, okD);
+
+        if (!okA) hints.push('<strong>3154a:</strong> Sätt in <em>x = 0</em> i formeln <em>y = 4,5 + 0,5x</em> och räkna ut <em>y</em>.');
+        if (!okB) hints.push('<strong>3154b:</strong> <em>m</em>-värdet är startvärdet, alltså konstanten utan <em>x</em> i formeln.');
+        if (!okC) hints.push('<strong>3154c:</strong> Jämför höjden vid <em>x = 0</em> och vid <em>x = 1</em>. Hur mycket ökar <em>y</em> för varje dygn?');
+        if (!okD) hints.push('<strong>3154d:</strong> <em>k</em>-värdet är förändringen per dygn, alltså talet framför <em>x</em>.');
+
+        setTaskFeedback('3154', hints.length === 0, hints);
+      }
+
+      // -------------------- UPPGIFT 3155 --------------------
+      else if (id === '3155') {
+        const elA = document.getElementById('t3155-a');
+        const elB = document.getElementById('t3155-b');
+        const elC = document.getElementById('t3155-c');
+        const elD = document.getElementById('t3155-d');
+        const elE = document.getElementById('t3155-e');
+
+        const okA = nearlyEqual(parseNumericValue(elA.value), 12.5);
+        const okB = nearlyEqual(parseNumericValue(elB.value), 800);
+        const okC = nearlyEqual(parseNumericValue(elC.value), 80);
+        const okD = checkEquationMatch(elD.value, 80, 0, true);
+        const okE = nearlyEqual(parseNumericValue(elE.value), 250);
+
+        markInputState(elA, okA);
+        markInputState(elB, okB);
+        markInputState(elC, okC);
+        markInputState(elD, okD);
+        markInputState(elE, okE);
+
+        if (!okA) hints.push('<strong>3155a:</strong> Hitta 1 000 kr på y-axeln (mitt emellan 800 och 1 200), gå rakt åt höger till linjen och läs av värdet rakt ner på x-axeln.');
+        if (!okB) hints.push('<strong>3155b:</strong> Leta upp 10 på x-axeln, gå rakt upp till den gröna linjen och läs av på y-axeln.');
+        if (!okC) hints.push('<strong>3155c:</strong> Dela lönen för 10 timmar med 10 (eller lönen för 5 timmar med 5).');
+        if (!okD) hints.push('<strong>3155d:</strong> Linjen startar i origo (<em>m = 0</em>). Använd <em>y = kx</em> där <em>k</em> är timlönen.');
+        if (!okE) hints.push('<strong>3155e:</strong> Sätt in <em>y = 20000</em> i din formel från d-uppgiften och lös ekvationen för <em>x</em>.');
+
+        setTaskFeedback('3155', hints.length === 0, hints);
+      }
+
+      // -------------------- UPPGIFT 3156 --------------------
+      else if (id === '3156') {
+        const elYF = document.getElementById('t3156-a-yacht-fixed');
+        const elYR = document.getElementById('t3156-a-yacht-rate');
+        const elBF = document.getElementById('t3156-a-boat-fixed');
+        const elBR = document.getElementById('t3156-a-boat-rate');
+
+        const okYF = nearlyEqual(parseNumericValue(elYF.value), 1000);
+        const okYR = nearlyEqual(parseNumericValue(elYR.value), 2000);
+        const okBF = nearlyEqual(parseNumericValue(elBF.value), 3000);
+        const okBR = nearlyEqual(parseNumericValue(elBR.value), 1000);
+
+        markInputState(elYF, okYF);
+        markInputState(elYR, okYR);
+        markInputState(elBF, okBF);
+        markInputState(elBR, okBR);
+
+        if (!okYF || !okYR || !okBF || !okBR) {
+          hints.push('<strong>3156a:</strong> Den fasta avgiften är startvärdet vid <em>x = 0</em> timmar (där linjen skär y-axeln). Timkostnaden är hur mycket priset ökar för varje timme.');
+        }
+
+        const elBY = document.getElementById('t3156-b-yacht');
+        const elBB = document.getElementById('t3156-b-boat');
+        const okBY = checkEquationMatch(elBY.value, 2000, 1000, true);
+        const okBB = checkEquationMatch(elBB.value, 1000, 3000, true);
+
+        markInputState(elBY, okBY);
+        markInputState(elBB, okBB);
+
+        if (!okBY || !okBB) {
+          hints.push('<strong>3156b:</strong> Använd <em>y = kx + m</em> där <em>k</em> är kostnaden per timme och <em>m</em> är den fasta avgiften.');
+        }
+
+        const elComp = document.getElementById('t3156-c-comp');
+        const elHours = document.getElementById('t3156-c-hours');
+        const okComp = elComp.value === 'more';
+        const okHours = nearlyEqual(parseNumericValue(elHours.value), 2);
+
+        markInputState(elComp, okComp);
+        markInputState(elHours, okHours);
+
+        if (!okComp || !okHours) {
+          hints.push('<strong>3156c:</strong> Titta på skärningspunkten där linjerna korsar varandra. För vilka tider ligger den blå linjen (Boat) under den röda linjen (Yacht)?');
+        }
+
+        setTaskFeedback('3156', hints.length === 0, hints);
+      }
+
+      // -------------------- UPPGIFT 3158 --------------------
+      else if (id === '3158') {
+        const selectedRadio = document.querySelector('input[name="t3158-choice"]:checked');
+        const okChoice = selectedRadio && selectedRadio.value === 'ja';
+
+        const expEl = document.getElementById('t3158-exp');
+        const expText = (expEl.value || '').toLowerCase().replace(/,/g, '.').replace(/\s+/g, '');
+
+        // Kontrollera att eleven förklarat genom att visa uppdelning / förenkling till 0.75x + 0.5 eller 3/4 och 2/4
+        const hasThreeQuarters = expText.includes('0.75') || expText.includes('3/4') || expText.includes('3x/4');
+        const hasHalf = expText.includes('0.5') || expText.includes('2/4') || expText.includes('1/2');
+        const okExp = expText.length >= 8 && hasThreeQuarters && hasHalf;
+
+        markInputState(expEl, okExp);
+
+        if (!okChoice) {
+          hints.push('<strong>3158a:</strong> Pröva att förenkla högerledet i den andra ekvationen och jämför <em>k</em>- och <em>m</em>-värdena med den första ekvationen.');
+        }
+        if (!okExp) {
+          hints.push('<strong>3158b:</strong> Dela upp bråket <em>(3x + 2) / 4</em> i två delar: <em>3x/4 + 2/4</em>. Skriv ut i din förklaring vad bråken blir i decimalform!');
+        }
+
+        setTaskFeedback('3158', okChoice && okExp, hints);
+      }
+
+      // -------------------- UPPGIFT 3161 --------------------
+      else if (id === '3161') {
+        // 3161a: Kontrollera att de 4 tabellpunkterna (5,30), (15,90), (25,150), (35,210) är valda (origo (0,0) får också vara med)
+        const requiredPts = ['5,30', '15,90', '25,150', '35,210'];
+        const hasAllRequired = requiredPts.every(p => selectedPoints3161.has(p));
+        const allowedPts = new Set([...requiredPts, '0,0', '10,60', '20,120', '30,180', '40,240']);
+        const noWrongPts = Array.from(selectedPoints3161).every(p => allowedPts.has(p));
+        const okA = hasAllRequired && noWrongPts;
+
+        if (!okA) {
+          hints.push('<strong>3161a:</strong> Klicka i koordinatsystemet vid varje par <em>(x, y)</em> från tabellen: (5, 30), (15, 90), (25, 150) och (35, 210). Ta bort eventuella punkter som inte ligger på linjen.');
+        }
+
+        // 3161b: Ja + motivering (origo / rät linje / 6 kr per meter)
+        const choiceB = document.querySelector('input[name="t3161-b-choice"]:checked');
+        const okBChoice = choiceB && choiceB.value === 'ja';
+        const reasonEl = document.getElementById('t3161-b-reason');
+        const reasonText = (reasonEl.value || '').toLowerCase();
+        const hasGoodReason =
+          reasonText.includes('origo') ||
+          reasonText.includes('(0,0)') ||
+          reasonText.includes('(0, 0)') ||
+          reasonText.includes('0 kr') ||
+          reasonText.includes('noll') ||
+          reasonText.includes('rät linje') ||
+          reasonText.includes('konstant') ||
+          reasonText.includes('6 kr') ||
+          reasonText.includes('6kr') ||
+          reasonText.includes('samma pris');
+        const okB = okBChoice && hasGoodReason;
+        markInputState(reasonEl, okB);
+
+        if (!okB) {
+          hints.push('<strong>3161b:</strong> För att ett samband ska vara proportionellt krävs två saker: grafen ska vara en rät linje och den måste utgå från origo (0, 0) (alltså kostar 0 m rep 0 kr). Nämn detta i din motivering.');
+        }
+
+        // 3161c: y = 6x
+        const elC = document.getElementById('t3161-c');
+        const okC = checkEquationMatch(elC.value, 6, 0, true);
+        markInputState(elC, okC);
+        if (!okC) {
+          hints.push('<strong>3161c:</strong> Räkna ut vad 1 meter rep kostar genom att dela priset med längden, t.ex. <em>30 / 5</em>, och skriv formeln <em>y = kx</em>.');
+        }
+
+        // 3161d: 60 kr
+        const elD = document.getElementById('t3161-d');
+        const okD = nearlyEqual(parseNumericValue(elD.value), 60);
+        markInputState(elD, okD);
+        if (!okD) {
+          hints.push('<strong>3161d:</strong> Använd din formel från c-uppgiften och sätt in <em>x = 10</em>.');
+        }
+
+        // 3161e: 20 m
+        const elE = document.getElementById('t3161-e');
+        const okE = nearlyEqual(parseNumericValue(elE.value), 20);
+        markInputState(elE, okE);
+        if (!okE) {
+          hints.push('<strong>3161e:</strong> Sätt in <em>y = 120</em> i din formel <em>y = 6x</em> och beräkna <em>x</em>.');
+        }
+
+        setTaskFeedback('3161', hints.length === 0, hints);
+      }
+
+      // -------------------- UPPGIFT 3162 --------------------
+      else if (id === '3162') {
+        const elMicke = document.getElementById('t3162-a-micke');
+        const elCecilia = document.getElementById('t3162-a-cecilia');
+
+        const okMicke = checkEquationMatch(elMicke.value, 500, 0, true);
+        const okCecilia = checkEquationMatch(elCecilia.value, 300, 400, true);
+
+        markInputState(elMicke, okMicke);
+        markInputState(elCecilia, okCecilia);
+
+        if (!okMicke || !okCecilia) {
+          hints.push('<strong>3162a:</strong> Läs av var varje linje startar på y-axeln (<em>m</em>-värdet) och hur mycket kostnaden ökar på 1 eller 2 timmar (<em>k</em>-värdet).');
+        }
+
+        const elComp = document.getElementById('t3162-b-comp');
+        const elHours = document.getElementById('t3162-b-hours');
+        const okComp = elComp.value === 'less';
+        const okHours = nearlyEqual(parseNumericValue(elHours.value), 2);
+
+        markInputState(elComp, okComp);
+        markInputState(elHours, okHours);
+
+        if (!okComp || !okHours) {
+          hints.push('<strong>3162b:</strong> Jämför linjerna i grafen. För vilka antal timmar ligger den röda linjen (Micke) lägre ner än den blå linjen (Cecilia)?');
+        }
+
+        setTaskFeedback('3162', hints.length === 0, hints);
+      }
+    }
+
+    function checkAllTasks() {
+      for (const id of taskOrder) {
+        checkTask(id);
+      }
+    }
+
+    function handlePrint() {
+      // Uppdatera utskriftsstatus innan utskrift öppnas
+      updateProgress();
+      window.print();
+    }
+  </script>
+</body>
+</html>
